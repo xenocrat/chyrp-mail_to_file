@@ -1,12 +1,12 @@
 <?php
     class MailToFile extends Modules {
-        static function __install(
-        ): void {
+        static function __install(): void {
             $digest = MAIN_DIR.DIR."digest.txt.php";
-            $output = "<?php header(\"Status: 403\"); exit(\"Access denied.\"); ?>\n".
-                      "MIME-Version: 1.0\r\n".
-                      "Content-Type: multipart/digest; boundary=\"---correspondence---\"\r\n".
-                      "\r\n---correspondence---\r\n";
+            $output =
+                "<?php header(\"Status: 403\"); exit(\"Access denied.\"); ?>\n".
+                "MIME-Version: 1.0\r\n".
+                "Content-Type: multipart/digest; boundary=\"---correspondence---\"\r\n".
+                "\r\n---correspondence---\r\n";
 
             if (!file_exists($digest) and !@file_put_contents($digest, $output)) {
                 $str = fix($digest);
@@ -47,12 +47,13 @@
                 $headers = implode("\r\n", $combined);
             }
 
-            $output = "\r\n".$headers."\r\n".
-                      "To: ".$to."\r\n".
-                      "Date: ".datetime()."\r\n".
-                      "Subject: ".$subject."\r\n\r\n".
-                      $message."\r\n\r\n".
-                      "---correspondence---\r\n";
+            $output =
+                "\r\n".$headers."\r\n".
+                "To: ".$to."\r\n".
+                "Date: ".datetime()."\r\n".
+                "Subject: ".$subject."\r\n\r\n".
+                $message."\r\n\r\n".
+                "---correspondence---\r\n";
 
             if (
                 @file_put_contents(
